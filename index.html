@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15 anos | Victória Hadassa</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #F8DDE5;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.envelope {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  aspect-ratio: 928 / 1649;
+  max-width: 100vw;
+  max-height: 177.69vw;
+  overflow: hidden;
+  perspective: 1500px;
+  background: #F8DDE5;
+  cursor: pointer;
+}
+
+/* Fundo revelado durante a abertura */
+
+.interior {
+  position: absolute;
+  inset: 0;
+  background: #F8DDE5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #A26A7C;
+  font-family: Georgia, serif;
+}
+
+.interior h1 {
+  font-size: 28px;
+  font-weight: normal;
+  margin: 12px;
+}
+
+.interior p {
+  letter-spacing: 6px;
+  font-size: 16px;
+}
+
+/* Aba esquerda */
+
+.esquerda {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 54.74%;
+  height: 100%;
+  background-image: url("envelope.png");
+  background-size: 182.68% 100%;
+  background-position: left center;
+  background-repeat: no-repeat;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform 1.2s ease-in-out;
+  z-index: 3;
+}
+
+/* Aba direita */
+
+.direita {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 45.26%;
+  height: 100%;
+  background-image: url("envelope.png");
+  background-size: 220.95% 100%;
+  background-position: right center;
+  background-repeat: no-repeat;
+  transform-origin: right center;
+  backface-visibility: hidden;
+  transition: transform 1.2s ease-in-out;
+  z-index: 2;
+}
+
+/* Imagem original completa */
+
+.capa {
+  position: absolute;
+  inset: 0;
+  background-image: url("envelope.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: 5;
+  transition: opacity 0.25s;
+}
+
+/* Área interativa */
+
+.toque {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Animação das abas */
+
+.aberto .capa {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aberto .esquerda {
+  transform: rotateY(-180deg);
+}
+
+.aberto .direita {
+  transform: rotateY(180deg);
+  transition-delay: 1.2s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="envelope" id="envelope">
+
+  <div class="interior">
+    <h1>Victória Hadassa</h1>
+    <p>15 ANOS</p>
+  </div>
+
+  <div class="esquerda"></div>
+  <div class="direita"></div>
+  <div class="capa"></div>
+
+  <button class="toque"
+          onclick="abrirConvite()"
+          aria-label="Toque para abrir o convite">
+  </button>
+
+</div>
+
+<script>
+
+let aberto = false;
+
+function abrirConvite() {
+
+  if (aberto) return;
+
+  aberto = true;
+
+  document.getElementById("envelope")
+    .classList.add("aberto");
+
+  setTimeout(function() {
+
+    window.location.href =
+      "https://panda-5djsbc.my.canva.site/vitoria-hadassa";
+
+  }, 2600);
+
+}
+
+</script>
+
+</body>
+</html>
