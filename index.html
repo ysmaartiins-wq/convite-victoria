@@ -4,9 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Convite | Victória Hadassa</title>
+<title>15 anos | Victória Hadassa</title>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -19,20 +20,37 @@ html, body {
   background: #F8DDE5;
 }
 
-.site {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .envelope {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  perspective: 1500px;
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  aspect-ratio: 928 / 1649;
+  max-width: 100vw;
+  max-height: 177.69vw;
   overflow: hidden;
+  perspective: 1500px;
+  background: #F8DDE5;
+}
+
+.interior {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8DDE5;
+}
+
+.interior img {
+  width: 80%;
+  height: auto;
+  object-fit: contain;
 }
 
 .esquerda {
@@ -101,13 +119,11 @@ html, body {
 
 <body>
 
-<iframe
-  class="site"
-  title="Convite da Victória"
-  src="https://panda-5djsbc.my.canva.site/vitoria-hadassa">
-</iframe>
-
 <div class="envelope" id="envelope">
+
+  <div class="interior">
+    <img src="logo.png" alt="Victória Hadassa">
+  </div>
 
   <div class="esquerda"></div>
   <div class="direita"></div>
@@ -116,7 +132,7 @@ html, body {
   <button
     class="toque"
     onclick="abrirConvite()"
-    aria-label="Toque para abrir">
+    aria-label="Toque para abrir o convite">
   </button>
 
 </div>
@@ -139,7 +155,7 @@ function abrirConvite() {
       "https://panda-5djsbc.my.canva.site/vitoria-hadassa"
     );
 
-  }, 2000);
+  }, 2200);
 
 }
 
